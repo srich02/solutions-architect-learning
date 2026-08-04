@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A hands-on AWS Solutions Architect learning journal: architecture decisions, implementation evidence, cost controls, and lessons learned." />
+    <title>Solutions Architect Learning Journal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="top">
+      <nav aria-label="Primary navigation">
+        <a class="brand" href="#top">SA Learning Journal</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#principles">Principles</a>
+        <a href="https://github.com/srich02/solutions-architect-learning">Repository</a>
+      </nav>
+      <div class="hero-content">
+        <p class="eyebrow">PRACTICAL AWS SOLUTIONS ARCHITECTURE</p>
+        <h1>Learning architecture by building, validating, and cleaning up.</h1>
+        <p class="lede">This journal captures hands-on AWS projects alongside the decisions that matter in a solutions architect role: security, reliability, performance, operations, and cost control.</p>
+        <a class="button" href="#roadmap">Explore completed projects</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" id="principles">
+        <p class="eyebrow">OPERATING PRINCIPLES</p>
+        <h2>Architecture is a set of trade-offs</h2>
+        <div class="principles">
+          <article><h3>Secure by design</h3><p>Use MFA, least privilege, temporary management access, scoped policies, and layered network controls.</p></article>
+          <article><h3>Cost is a requirement</h3><p>Student-credit limit: $18 total, with a $15 working cap. Every deployed resource has an estimate and a cleanup plan.</p></article>
+          <article><h3>Validate outcomes</h3><p>Prove both positive and negative cases: intended traffic works, while unnecessary permissions and paths remain denied.</p></article>
+          <article><h3>Operate what you build</h3><p>Health checks, evidence capture, lifecycle management, and verified deletion are part of each project—not afterthoughts.</p></article>
+        </div>
+      </section>
+
+      <section id="roadmap">
+        <p class="eyebrow">ROADMAP PROGRESS</p>
+        <h2>Completed practical work</h2>
+        <p class="section-lede">Each card summarizes the implementation, the architecture reasoning, and an interview-ready takeaway. Full project notes are in the repository.</p>
+
+        <div class="timeline">
+          <article class="project done">
+            <div class="number">01</div><div><p class="status">COMPLETE · ACCOUNT GOVERNANCE</p><h3>AWS account readiness</h3><p>Established a safe learning baseline: root MFA, no root access keys, non-root administration, and budget controls.</p><details><summary>What I learned</summary><ul><li>AWS secures the cloud; customers secure identities, data, configuration, and workloads in the cloud.</li><li>Root credentials are for recovery, not everyday administration.</li><li>Budgets and MFA are foundational architecture guardrails, not optional account settings.</li></ul></details></div>
+          </article>
+          <article class="project done">
+            <div class="number">02</div><div><p class="status">COMPLETE · STATIC WEB HOSTING</p><h3>Portfolio site on Amazon S3</h3><p>Deployed HTML and CSS to S3 static website hosting, validated public rendering, then deleted the bucket to protect limited credits.</p><details><summary>What I learned</summary><ul><li>S3 is durable, serverless object storage well suited to static assets, not server-side application code.</li><li>Public readers need only <code>s3:GetObject</code>; public write, delete, and list permissions are never required.</li><li>An S3 website endpoint is HTTP-only; CloudFront later adds HTTPS, caching, and production delivery controls.</li></ul></details></div>
+          </article>
+          <article class="project done">
+            <div class="number">03</div><div><p class="status">COMPLETE · IAM</p><h3>Least-privilege S3 publisher</h3><p>Designed a publisher group and customer-managed policy scoped to one bucket, validated allowed and denied paths with IAM Policy Simulator, then removed the temporary identities.</p><details><summary>What I learned</summary><ul><li>Default deny means a request needs a matching explicit allow.</li><li>Least privilege limits blast radius: the publisher could manage objects in one bucket but could not delete buckets, enumerate all buckets, or create IAM users.</li><li>Identity policies grant access to principals; resource policies grant access from the resource side. Both can participate in an S3 design.</li></ul></details></div>
+          </article>
+          <article class="project done">
+            <div class="number">04</div><div><p class="status">COMPLETE · VPC FOUNDATION</p><h3>Multi-AZ VPC design</h3><p>Created a <code>10.20.0.0/16</code> VPC with public and private <code>/24</code> subnet pairs across two Mumbai Availability Zones, without NAT Gateways or endpoints.</p><details><summary>What I learned</summary><ul><li>A VPC is a regional network boundary; a subnet belongs to exactly one Availability Zone.</li><li>Multi-AZ subnet pairs establish an HA-ready structure before workloads are deployed.</li><li>Internet reachability requires routes and addressing in addition to an attached Internet Gateway.</li></ul></details></div>
+          </article>
+          <article class="project done">
+            <div class="number">05</div><div><p class="status">COMPLETE · NETWORK SECURITY</p><h3>Traffic flow and security groups</h3><p>Verified public and private route-table behavior and created a future web-tier security group exposing only HTTP and HTTPS.</p><details><summary>What I learned</summary><ul><li>Route tables decide where packets can go; security groups decide which flows are permitted.</li><li>Security groups are stateful; network ACLs are stateless and require both inbound and outbound rule consideration.</li><li>Public web ports do not justify exposing SSH, RDP, database, or broad management access.</li></ul></details></div>
+          </article>
+          <article class="project done">
+            <div class="number">06</div><div><p class="status">COMPLETE · PRIVATE NETWORKING</p><h3>Private subnet validation</h3><p>Confirmed private subnets disable automatic public IPv4 assignment and have no default route to an Internet or NAT Gateway.</p><details><summary>What I learned</summary><ul><li>A private subnet is defined by routing and addressing behavior, not its name.</li><li>An attached Internet Gateway does not make every subnet public.</li><li>A NAT Gateway is optional for privacy; it enables controlled outbound internet access and must be justified by a workload and cost model.</li></ul></details></div>
+          </article>
+          <article class="project done">
+            <div class="number">07</div><div><p class="status">COMPLETE · EC2 PLACEMENT</p><h3>Launch a VPC resource</h3><p>Launched the smallest suitable Amazon Linux EC2 instance in a public subnet, applied the web security group, and verified both EC2 status checks.</p><details><summary>What I learned</summary><ul><li>Instance behavior comes from its subnet, route table, addressing, and security groups—not only its AMI or instance type.</li><li>EC2 status checks distinguish platform health from guest-instance health.</li><li>Compute cost includes instance runtime, EBS lifecycle, and public IPv4 considerations; termination and volume verification matter.</li></ul></details></div>
+          </article>
+          <article class="project done">
+            <div class="number">08</div><div><p class="status">COMPLETE · CONNECTIVITY TESTING</p><h3>Securely test VPC connectivity</h3><p>Used Session Manager rather than internet-exposed SSH, fixed missing HTTPS egress for SSM, served an Apache test page, validated it locally and publicly, then removed all temporary resources.</p><details><summary>What I learned</summary><ul><li>End-to-end connectivity depends on application health, security rules, routes, public addressing, and the Internet Gateway working together.</li><li>Systems Manager provides a stronger administration path than inbound SSH, but requires an instance role and outbound HTTPS connectivity.</li><li>Verified cleanup included EC2 termination, EBS-volume confirmation, and removal of the temporary IAM role.</li></ul></details></div>
+          </article>
+          <article class="project active">
+            <div class="number">09</div><div><p class="status">IN PROGRESS · VPC PEERING</p><h3>Private connectivity between VPCs</h3><p>Next: peer non-overlapping VPC CIDRs, add explicit bidirectional routes, and clean up the temporary peer VPC after validation.</p><details><summary>Architecture focus</summary><ul><li>VPC peering requires non-overlapping CIDR ranges and routes in both VPCs.</li><li>Peering is non-transitive; larger hub-and-spoke designs generally use Transit Gateway.</li><li>Routes establish a path, but security groups and network ACLs still determine whether traffic is permitted.</li></ul></details></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="callout">
+        <h2>Evidence, not just tutorials</h2>
+        <p>Every project has a detailed local record covering its goal, cost assessment, architecture, implementation, validation, cleanup strategy, theory, and interview framing.</p>
+        <a class="button" href="https://github.com/srich02/solutions-architect-learning">Read the full learning journal</a>
+      </section>
+    </main>
+    <footer><p>Built as a practical AWS Solutions Architect learning journal.</p></footer>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A practical AWS Solutions Architect learning journal."
+    />
+    <title>My Solutions Architect Journey</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#top">SA Journey</a>
+        <a href="#projects">Projects</a>
+        <a href="#journal">Journal</a>
+      </nav>
+      <div class="hero-content" id="top">
+        <p class="eyebrow">AWS SOLUTIONS ARCHITECT LEARNING JOURNAL</p>
+        <h1>Learning cloud architecture by building.</h1>
+        <p class="lede">
+          I document hands-on AWS projects, the decisions behind them, and the
+          lessons I will carry into real-world architecture work.
+        </p>
+        <a class="button" href="#projects">View my projects</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="projects" aria-labelledby="projects-title">
+        <p class="eyebrow">PORTFOLIO</p>
+        <h2 id="projects-title">Projects</h2>
+        <div class="cards">
+          <article class="card">
+            <p class="tag complete">Complete</p>
+            <h3>AWS account readiness</h3>
+            <p>
+              Established MFA, a non-root administrative identity, and cost
+              guardrails before building workloads.
+            </p>
+            <p class="skills">IAM · MFA · Budgets · Governance</p>
+          </article>
+          <article class="card">
+            <p class="tag active">In progress</p>
+            <h3>Static portfolio on Amazon S3</h3>
+            <p>
+              Deploying this site as a durable, low-cost static workload and
+              documenting its security and delivery choices.
+            </p>
+            <p class="skills">S3 · Static hosting · IAM · Cost optimization</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="journal" aria-labelledby="journal-title">
+        <p class="eyebrow">LATEST NOTE</p>
+        <h2 id="journal-title">Architecture is more than deployment</h2>
+        <p>
+          Every project begins with security, cost, reliability, performance,
+          and operational trade-offs. This journal captures why I made each
+          decision—not only which AWS services I used.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built as part of my AWS Solutions Architect learning journey.</p>
+    </footer>
+  </body>
+</html>

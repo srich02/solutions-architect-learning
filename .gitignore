@@ -1,0 +1,9 @@
+# Never publish screenshots or local evidence until identifiers are redacted.
+**/*.png
+**/*.jpg
+**/*.jpeg
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+.vscode/
