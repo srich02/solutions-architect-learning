@@ -33,9 +33,9 @@ This is a personal, local progress tracker. Project instructions remain on NextW
   ID: `aws-networks-ec2`
 - [x] **8. Testing VPC Connectivity** — Part 5  
   ID: `aws-networks-connectivity`
-- [-] **9. VPC Peering** — Part 6  
+- [x] **9. VPC Peering** — Part 6  
   ID: `aws-networks-peering`
-- [ ] **10. VPC Monitoring with Flow Logs** — Part 7  
+- [-] **10. VPC Monitoring with Flow Logs** — Part 7  
   ID: `aws-networks-monitoring`
 - [ ] **11. Access S3 from a VPC** — Part 8  
   ID: `aws-networks-s3`
@@ -108,7 +108,7 @@ This is a personal, local progress tracker. Project instructions remain on NextW
 
 ## Cost guardrails
 
-This roadmap is being completed in a **student AWS account with limited credits**. We will follow [COST-GUARDRAILS.md](COST-GUARDRAILS.md): no deployment without a cost estimate and cleanup plan, no personal-payment workaround, and no always-on or high-cost resource without explicit approval.
+This roadmap is being completed in a **student AWS account with limited credits**. We will follow [COST-GUARDRAILS.md](COST-GUARDRAILS.md): no deployment without a cost estimate and cleanup plan, no personal-payment workaround, and no always-on or high-cost resource without explicit approval. For real production trade-offs beyond the lab budget, see [PRODUCTION-COST-SCENARIOS.md](PRODUCTION-COST-SCENARIOS.md).
 
 ## Working agreement
 
