@@ -39,12 +39,12 @@ This is a personal, local progress tracker. Project instructions remain on NextW
   ID: `aws-networks-monitoring`
 - [x] **11. Access S3 from a VPC** — Part 8  
   ID: `aws-networks-s3`
-- [-] **12. VPC Endpoints** — Part 9  
+- [x] **12. VPC Endpoints** — Part 9  
   ID: `aws-networks-endpoints`
 
 ### Databases
 
-- [ ] **13. Aurora Database with EC2** — Part 1  
+- [-] **13. Aurora Database with EC2** — Part 1  
   ID: `aws-databases-aurora`
 - [ ] **14. Connect a Web App with Aurora** — Part 2  
   ID: `aws-databases-webapp`

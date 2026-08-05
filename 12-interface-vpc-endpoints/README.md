@@ -1,6 +1,6 @@
 # 12 — VPC Endpoints: Interface Endpoint Design
 
-**Status:** In progress — design review required before deployment
+**Status:** Complete — validated and cleaned up
 
 ## Goal
 
@@ -44,18 +44,29 @@ No EC2 instance or traffic generator will be created. Validation will cover endp
 
 ## Decision record
 
-- [ ] Learner approved the maximum $0.25 short-lived Interface Endpoint lab.
-- [ ] Current student-credit balance checked before deployment.
-- [ ] Service, AZ count, security group, private DNS choice, and cleanup time recorded before creation.
+- [x] Learner approved the maximum $0.25 short-lived Interface Endpoint lab.
+- [x] Current student-credit balance was checked before deployment.
+- [x] Service, AZ count, security group, private DNS choice, and cleanup plan were reviewed before creation.
+- [x] One endpoint for `com.amazonaws.ap-south-1.ec2` was created in one private subnet.
+- [x] Private DNS was enabled and the endpoint reached Available state.
+- [x] Dedicated security group limited endpoint ingress to TCP 443 from `10.20.0.0/16`.
+- [x] Endpoint and dedicated security group were deleted after validation.
 
 ## Learning capture
 
+### Practical experience gained
+
+- Created one short-lived EC2 Interface Endpoint in a private subnet, enabled private DNS, inspected its private endpoint network interface, and applied a dedicated endpoint security group.
+- Verified availability, then deleted the endpoint and security group immediately to limit endpoint-hour charges.
+
 ### Solutions architect concepts
 
-- [ ] Explain PrivateLink, endpoint ENIs, private DNS, and security-group enforcement.
-- [ ] Explain why a production endpoint is normally deployed in each required Availability Zone.
-- [ ] Explain the cost/availability trade-off between a one-AZ lab and multi-AZ production deployment.
+- **PrivateLink model:** an Interface Endpoint creates private endpoint network interfaces in selected subnets. Clients can reach a supported AWS service privately through those interfaces rather than a public internet/NAT path.
+- **Private DNS:** when enabled, the standard regional service hostname can resolve to the endpoint's private IP addresses inside the VPC. This minimizes application configuration changes.
+- **Security group enforcement:** unlike a Gateway Endpoint, an Interface Endpoint has ENIs and a security group. That security group should permit only the required service port and trusted source networks.
+- **Availability and cost:** the one-AZ lab minimized cost but is not an HA production design. A production workload that requires endpoint availability in multiple AZs normally creates an endpoint ENI per required AZ, increasing endpoint-hour cost.
+- **Endpoint selection:** use Gateway Endpoints for supported S3/DynamoDB paths. Use Interface Endpoints when the service requires PrivateLink/private DNS, and compare the ongoing endpoint cost against NAT processing, security, and availability requirements.
 
 ### Interview framing
 
-- [ ] Explain when an Interface Endpoint is preferred over a Gateway Endpoint or NAT Gateway.
+> I use an Interface VPC Endpoint when a private workload needs supported AWS-service access without public internet egress and private DNS or security-group-controlled endpoint interfaces are valuable. I deploy endpoint ENIs in each workload AZ required for availability, restrict ingress to the service port and trusted subnets, and account for endpoint-hour and data-processing costs. For S3 or DynamoDB, I prefer the no-hourly-cost Gateway Endpoint when it meets the requirement.
