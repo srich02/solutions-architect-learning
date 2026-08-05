@@ -117,7 +117,8 @@ We will complete these sequentially. For each project, I will:
 1. define the architecture and success criteria;
 2. give safe, cost-aware implementation steps;
 3. help you execute and troubleshoot;
-4. record evidence, decisions, cleanup actions, and an end-of-project learning capture in this repository; and
-5. update this tracker only after you confirm completion.
+4. document the goal, architecture, cost estimate, production trade-offs, implementation decisions, validation evidence, cleanup actions, and end-of-project learning capture in this repository;
+5. update the GitHub Pages learning journal when a project is completed; and
+6. update this tracker only after you confirm completion.
 
 > AWS work can incur charges. We will use least privilege, budgets/alerts where available, and remove resources after each exercise.
