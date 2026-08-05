@@ -1,6 +1,6 @@
 # 11 — Access S3 from a VPC
 
-**Status:** In progress
+**Status:** Complete — validated by learner
 
 ## Goal
 
@@ -50,12 +50,12 @@ No Internet Gateway route required for S3 traffic
 
 ## Validation checklist
 
-- [ ] Endpoint service is the regional S3 service for `ap-south-1`.
-- [ ] Endpoint type is Gateway, not Interface.
-- [ ] Endpoint state is Available.
-- [ ] Both private-subnet route tables are associated.
-- [ ] Each selected route table contains an S3 prefix-list destination with the endpoint as target.
-- [ ] No NAT Gateway, EC2 instance, bucket, or traffic generator was created.
+- [x] Endpoint service is the regional S3 service for `ap-south-1`.
+- [x] Endpoint type is Gateway, not Interface.
+- [x] Endpoint state is Available.
+- [x] Both private-subnet route tables are associated.
+- [x] Each selected route table contains an S3 prefix-list destination with the endpoint as target.
+- [x] No NAT Gateway, EC2 instance, bucket, or traffic generator was created.
 
 ## Cleanup strategy
 
@@ -65,14 +65,17 @@ Keep this S3 Gateway Endpoint for the rest of the VPC sequence. It has no endpoi
 
 ### Practical experience gained
 
-- [ ] Explain endpoint type, route-table associations, and how the S3 prefix-list route changes traffic flow.
+- Created and validated an S3 Gateway VPC Endpoint in `ap-south-1`.
+- Associated both private-subnet route tables and confirmed the AWS-managed S3 prefix-list route targets the endpoint.
+- Recreated the endpoint when the expected route was not present, then validated the final routing state instead of relying only on an association indicator.
 
 ### Solutions architect concepts
 
-- [ ] Explain why an S3 Gateway Endpoint can reduce NAT cost and exposure for private workloads.
-- [ ] Explain Gateway versus Interface VPC Endpoints.
-- [ ] Explain why endpoint policies and bucket policies provide different enforcement points.
+- **Private S3 path:** an S3 Gateway Endpoint adds a route for the S3-managed prefix list, allowing selected VPC subnets to reach S3 without a NAT Gateway, public IPv4 address, or default internet route.
+- **Gateway vs. Interface:** Gateway endpoints are available for S3 and DynamoDB and route at the VPC route-table layer. Interface endpoints use PrivateLink network interfaces, private DNS, security groups, endpoint-hour charges, and data-processing charges.
+- **Policy layers:** an endpoint policy limits what may traverse the endpoint; a bucket policy controls access to a bucket; IAM identity policies control what a caller may request. Production access uses the combination appropriate to the workload.
+- **Validation over assumption:** endpoint association should result in a `pl-... → vpce-...` route. If the route is missing, the intended private path is not established even if the console displays an association.
 
 ### Interview framing
 
-- [ ] Explain how you would allow private application instances to access an S3 bucket without public internet egress.
+> To let private application instances access S3 without public internet egress or NAT processing charges, I use an S3 Gateway VPC Endpoint and associate it with the private route tables. The endpoint installs an S3 prefix-list route. I then restrict access through IAM, endpoint, and bucket policies according to the application’s required buckets and actions.
