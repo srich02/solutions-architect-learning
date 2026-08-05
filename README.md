@@ -35,9 +35,9 @@ This is a personal, local progress tracker. Project instructions remain on NextW
   ID: `aws-networks-connectivity`
 - [x] **9. VPC Peering** — Part 6  
   ID: `aws-networks-peering`
-- [-] **10. VPC Monitoring with Flow Logs** — Part 7  
+- [x] **10. VPC Monitoring with Flow Logs** — Part 7  
   ID: `aws-networks-monitoring`
-- [ ] **11. Access S3 from a VPC** — Part 8  
+- [-] **11. Access S3 from a VPC** — Part 8  
   ID: `aws-networks-s3`
 - [ ] **12. VPC Endpoints** — Part 9  
   ID: `aws-networks-endpoints`

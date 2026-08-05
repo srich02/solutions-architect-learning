@@ -1,6 +1,6 @@
 # 10 — VPC Monitoring with Flow Logs
 
-**Status:** In progress
+**Status:** Complete — validated and cleaned up
 
 ## Goal
 
@@ -81,11 +81,12 @@ Confirm the Flow Log status becomes **Active**. In CloudWatch, inspect the empty
 
 ## Validation checklist
 
-- [ ] Log group exists with one-day retention.
-- [ ] Delivery role trusts the VPC Flow Logs service and uses no broad admin policy.
-- [ ] VPC Flow Log has `Reject` filter, one-minute aggregation, CloudWatch destination, and Active status.
-- [ ] No traffic-generating or chargeable workload was created.
-- [ ] Log group was inspected without recording sensitive VPC/account identifiers.
+- [x] Log group existed with one-day retention.
+- [x] Delivery role was created through the Flow Logs wizard rather than granted broad admin access.
+- [x] VPC Flow Log used the `Reject` filter, one-minute aggregation, CloudWatch destination, and reached Active status.
+- [x] No traffic-generating or chargeable workload was created.
+- [x] Log group was inspected without recording sensitive VPC/account identifiers.
+- [x] Flow Log, log group, and temporary delivery role were deleted after validation.
 
 ## Cleanup
 
@@ -101,14 +102,17 @@ Confirm all three are deleted. This prevents future delivery, log storage, and s
 
 ### Practical experience gained
 
-- [ ] Describe the Flow Log scope, destination, filter, retention, and cleanup.
+- Created a VPC-level Flow Log through the VPC wizard, using a CloudWatch destination, `Reject` filter, one-minute aggregation interval, and one-day log retention.
+- Validated the Active state and short-retention destination without creating traffic merely to generate records.
+- Deleted the Flow Log, log group, and wizard-created delivery role after validation.
 
 ### Solutions architect concepts
 
-- [ ] Explain the difference between network metadata and packet payload.
-- [ ] Explain `ACCEPT` and `REJECT` records and why they do not independently identify the exact denying control.
-- [ ] Explain why retention, filter selection, and destination are cost and security decisions.
+- **Metadata, not payload:** Flow Logs capture network-flow metadata such as source/destination address, ports, protocol, byte counts, and an `ACCEPT` or `REJECT` action. They do not capture packet payloads, URLs, SQL statements, or application content.
+- **Interpretation needs context:** a `REJECT` record is a valuable signal, but does not alone prove which layer blocked a request. Correlate it with route tables, security groups, NACLs, host logs, and application telemetry.
+- **Observability is a cost and security design:** traffic filter, scope, log destination, retention period, encryption, access policy, and query strategy determine both the usefulness and the continuing cost of telemetry.
+- **Production pattern:** use a short searchable CloudWatch window for operations and, where requirements justify it, a centralized S3 archive with lifecycle controls for long-term security evidence.
 
 ### Interview framing
 
-- [ ] Explain how you would use VPC Flow Logs in an incident or connectivity investigation.
+> During a connectivity or security investigation, I use VPC Flow Logs to establish whether relevant network flows were accepted or rejected and to identify the source, destination, and port involved. I then correlate that evidence with route tables, security groups, NACLs, host logs, and application logs. I scope and retain logs according to risk: development environments might use short-lived `REJECT` logs, while regulated production workloads may archive broader flow records centrally with lifecycle policies.
